@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Savory Pork and Cabbage Ramen Stir-Fry</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+
+    body {
+      font-family: 'Inter', sans-serif;
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 20px;
+      background: #fafafa;
+      color: #333;
+      opacity: 0;
+      animation: fadeInBody 1s ease forwards;
+    }
+
+    @keyframes fadeInBody {
+      to {
+        opacity: 1;
+      }
+    }
+
+    h1 {
+      text-align: center;
+      color: #4a4a4a;
+      opacity: 0;
+      transform: translateY(-20px);
+      animation: fadeSlideDown 0.8s ease forwards;
+      animation-delay: 0.3s;
+    }
+
+    @keyframes fadeSlideDown {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      border-radius: 8px;
+      margin: 20px auto;
+      opacity: 0;
+      transform: scale(0.95);
+      animation: imgFadeIn 0.8s ease forwards;
+      animation-delay: 0.7s;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+      transition: transform 0.3s ease;
+    }
+
+    img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.25);
+    }
+
+    @keyframes imgFadeIn {
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    section {
+      margin-bottom: 30px;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeSlideUp 0.8s ease forwards;
+    }
+
+    section:nth-of-type(1) {
+      animation-delay: 1s;
+    }
+    section:nth-of-type(2) {
+      animation-delay: 1.3s;
+    }
+    section:nth-of-type(3) {
+      animation-delay: 1.6s;
+    }
+
+    @keyframes fadeSlideUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h2 {
+      border-bottom: 2px solid #ddd;
+      padding-bottom: 8px;
+      color: #555;
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+
+    ul {
+      list-style-type: disc;
+      padding-left: 20px;
+      line-height: 1.5;
+    }
+
+    ol {
+      padding-left: 20px;
+      line-height: 1.6;
+    }
+
+    p {
+      line-height: 1.6;
+    }
+
+    a.back-link {
+      display: inline-block;
+      margin-top: 30px;
+      text-decoration: none;
+      color: #2e7d68;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeSlideUp 0.8s ease forwards;
+      animation-delay: 1.9s;
+      transition: color 0.3s ease;
+    }
+
+    a.back-link:hover {
+      text-decoration: underline;
+      color: #2e7d68;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Savory Pork and Cabbage Ramen Stir-Fry</h1>
+
+  <img src="cabbage-stir-fry-6-599x920.jpg" alt="Savory Pork and Cabbage Ramen Stir-Fry" />
+
+  <section>
+    <h2>Ingredients</h2>
+    <ul>
+      <li>8 oz ground pork</li>
+      <li>2 cups shredded cabbage</li>
+      <li>2 servings of ramen noodles (discard seasoning packets)</li>
+      <li>2 cloves garlic, minced</li>
+      <li>1 tbsp soy sauce</li>
+      <li>1 tbsp oyster sauce</li>
+      <li>1 tsp sesame oil</li>
+      <li>1/2 tsp ground black pepper</li>
+      <li>2 green onions, sliced</li>
+      <li>1 tbsp vegetable oil</li>
+      <li>Optional: red pepper flakes or chili oil for heat</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Instructions</h2>
+    <ol>
+      <li>Cook the ramen noodles according to package instructions, drain, and set aside.</li>
+      <li>Heat vegetable oil in a large skillet or wok over medium-high heat.</li>
+      <li>Add minced garlic and sauté until fragrant (about 30 seconds).</li>
+      <li>Add ground pork and cook until browned and cooked through (about 5-7 minutes).</li>
+      <li>Add shredded cabbage and cook, stirring frequently, until wilted and tender (about 3-4 minutes).</li>
+      <li>Stir in soy sauce, oyster sauce, sesame oil, and black pepper. Mix well to combine.</li>
+      <li>Add the cooked ramen noodles to the skillet and toss everything together until heated through and well coated with the sauce.</li>
+      <li>Remove from heat, garnish with sliced green onions and optional chili flakes or chili oil.</li>
+      <li>Serve hot and enjoy!</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Notes</h2>
+    <p>You can customize this stir-fry by adding other vegetables like carrots, bell peppers, or mushrooms. Adjust the seasoning to your taste!</p>
+  </section>
+
+  <a href="index.html" class="back-link">&larr; Back to Home</a>
+
+</body>
+</html>

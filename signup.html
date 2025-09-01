@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign Up - VS Code</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  />
+  <style>
+    body {
+      background-image: url('pexels-olly-3769999.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .signup-card {
+      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .input-field:focus {
+      box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.2);
+    }
+    .password-toggle {
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+    .password-toggle:hover {
+      color: #667eea;
+    }
+    .password-strength {
+      height: 4px;
+      transition: all 0.3s ease;
+    }
+    .strength-weak {
+      background: linear-gradient(90deg, #ef4444 0%, #f87171 100%);
+    }
+    .strength-medium {
+      background: linear-gradient(90deg, #f59e0b 0%, #fbbf24 100%);
+    }
+    .strength-strong {
+      background: linear-gradient(90deg, #10b981 0%, #34d399 100%);
+    }
+    .strength-very-strong {
+      background: linear-gradient(90deg, #059669 0%, #10b981 100%);
+    }
+  </style>
+</head>
+<body>
+  <div class="flex flex-col items-center justify-center w-full min-h-screen p-4">
+    <div class="signup-card w-full max-w-md p-8 rounded-2xl shadow-2xl">
+      <div class="text-center mb-8">
+        <div
+          class="w-20 h-20 mx-auto mb-4 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center"
+        >
+          <i class="fas fa-user-plus text-3xl text-white"></i>
+        </div>
+        <h1 class="text-3xl font-bold text-white mb-2">Create Account</h1>
+        <p class="text-white/80">Join the Recipe community</p>
+      </div>
+
+      <form id="signupForm" class="space-y-6">
+        <div>
+          <label
+            for="name"
+            class="block text-sm font-medium text-white mb-2"
+          >
+            <i class="fas fa-user mr-2"></i>Full Name
+          </label>
+          <div class="relative">
+            <input
+              type="text"
+              id="name"
+              name="name"
+              required
+              class="input-field w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:border-white/40 transition-colors"
+              placeholder="Enter your full name"
+            />
+            <i
+              class="fas fa-user absolute right-3 top-1/2 transform -translate-y-1/2 text-white/50"
+            ></i>
+          </div>
+          <span id="nameError" class="text-red-200 text-sm hidden"
+            >Name is required</span
+          >
+        </div>
+
+        <div>
+          <label
+            for="email"
+            class="block text-sm font-medium text-white mb-2"
+          >
+            <i class="fas fa-envelope mr-2"></i>Email Address
+          </label>
+          <div class="relative">
+            <input
+              type="email"
+              id="email"
+              name="email"
+              required
+              class="input-field w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:border-white/40 transition-colors"
+              placeholder="Enter your email"
+            />
+            <i
+              class="fas fa-envelope absolute right-3 top-1/2 transform -translate-y-1/2 text-white/50"
+            ></i>
+          </div>
+          <span id="emailError" class="text-red-200 text-sm hidden"
+            >Please enter a valid email address</span
+          >
+        </div>
+
+        <div>
+          <label
+            for="password"
+            class="block text-sm font-medium text-white mb-2"
+          >
+            <i class="fas fa-lock mr-2"></i>Password
+          </label>
+          <div class="relative">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              required
+              class="input-field w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:border-white/40 transition-colors"
+              placeholder="Create a strong password"
+            />
+            <span
+              class="password-toggle absolute right-3 top-1/2 transform -translate-y-1/2 text-white/50 cursor-pointer"
+            >
+              <i class="fas fa-eye" id="togglePassword"></i>
+            </span>
+          </div>
+
+          <div class="mt-2">
+            <div class="flex space-x-1 mb-1">
+              <div
+                id="strengthBar1"
+                class="password-strength flex-1 rounded-full"
+              ></div>
+              <div
+                id="strengthBar2"
+                class="password-strength flex-1 rounded-full"
+              ></div>
+              <div
+                id="strengthBar3"
+                class="password-strength flex-1 rounded-full"
+              ></div>
+              <div
+                id="strengthBar4"
+                class="password-strength flex-1 rounded-full"
+              ></div>
+            </div>
+            <span id="strengthText" class="text-white/70 text-sm"
+              >Password strength</span
+            >
+          </div>
+
+          <span id="passwordError" class="text-red-200 text-sm hidden"
+            >Password must be at least 8 characters</span
+          >
+        </div>
+
+        <div>
+          <label
+            for="confirmPassword"
+            class="block text-sm font-medium text-white mb-2"
+          >
+            <i class="fas fa-lock mr-2"></i>Confirm Password
+          </label>
+          <div class="relative">
+            <input
+              type="password"
+              id="confirmPassword"
+              name="confirmPassword"
+              required
+              class="input-field w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:border-white/40 transition-colors"
+              placeholder="Confirm your password"
+            />
+            <span
+              class="password-toggle absolute right-3 top-1/2 transform -translate-y-1/2 text-white/50 cursor-pointer"
+            >
+              <i class="fas fa-eye" id="toggleConfirmPassword"></i>
+            </span>
+          </div>
+          <span id="confirmPasswordError" class="text-red-200 text-sm hidden"
+            >Passwords do not match</span
+          >
+        </div>
+
+        <div class="flex items-start">
+          <input
+            type="checkbox"
+            id="terms"
+            name="terms"
+            required
+            class="mt-1 rounded bg-white/20 border-white/30 text-blue-500 focus:ring-blue-500"
+          />
+          <label for="terms" class="ml-2 text-white/80 text-sm">
+            I agree to the
+            <a href="#" class="text-blue-200 hover:text-blue-100"
+              >Terms of Service</a
+            >
+            and
+            <a href="#" class="text-blue-200 hover:text-blue-100">Privacy Policy</a>
+          </label>
+        </div>
+        <span id="termsError" class="text-red-200 text-sm hidden block"
+          >You must accept the terms</span
+        >
+
+        <button
+          id="submitBtn"
+          type="submit"
+          class="w-full bg-[#0a6847] text-white py-3 px-4 rounded-lg font-semibold hover:bg-[#085c3f] focus:outline-none focus:ring-2 focus:ring-[#0a6847] focus:ring-offset-2 transition-all duration-200 transform hover:scale-105"
+        >
+          <i class="fas fa-user-plus mr-2 text-white"></i>Create Account
+        </button>
+      </form>
+
+       
+
+      <div class="text-center mt-8">
+        <p class="text-white/80">
+          Already have an account?
+          <a
+            href="login.html"
+            class="text-blue-200 hover:text-blue-100 font-semibold transition-colors"
+            >Login</a
+          >
+        </p>
+      </div>
+    </div>
+
+    <div class="text-center mt-8 text-white/60 text-sm">
+      <p>
+        By signing up, you agree to our
+        <a href="#" class="underline">Terms of Service</a> and
+        <a href="#" class="underline">Privacy Policy</a>.
+      </p>
+    </div>
+  </div>
+
+  <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js";
+  import {
+    getAuth,
+    createUserWithEmailAndPassword,
+  } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
+  import {
+    getFirestore,
+    doc,
+    setDoc,
+    serverTimestamp,
+  } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+    apiKey: "AIzaSyD3eoMGXUYi2JJnobfQyq3nxxoEELIKJQQ",
+    authDomain: "airecipegenerator-bcdfb.firebaseapp.com",
+    projectId: "airecipegenerator-bcdfb",
+    storageBucket: "airecipegenerator-bcdfb.firebasestorage.app",
+    messagingSenderId: "784404076388",
+    appId: "1:784404076388:web:65c247382e619b08fecc71",
+    measurementId: "G-QD575Y318Y",
+  };
+
+    const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+   const form = document.getElementById("signupForm");
+  const nameInput = document.getElementById("name");
+  const emailInput = document.getElementById("email");
+  const passwordInput = document.getElementById("password");
+  const confirmPasswordInput = document.getElementById("confirmPassword");
+  const termsCheckbox = document.getElementById("terms");
+  const submitBtn = document.getElementById("submitBtn");
+
+  const nameError = document.getElementById("nameError");
+  const emailError = document.getElementById("emailError");
+  const passwordError = document.getElementById("passwordError");
+  const confirmPasswordError = document.getElementById("confirmPasswordError");
+  const termsError = document.getElementById("termsError");
+
+   const togglePassword = document.getElementById("togglePassword");
+  const toggleConfirmPassword = document.getElementById("toggleConfirmPassword");
+
+   togglePassword.addEventListener("click", () => {
+    if (passwordInput.type === "password") {
+      passwordInput.type = "text";
+      togglePassword.classList.replace("fa-eye", "fa-eye-slash");
+    } else {
+      passwordInput.type = "password";
+      togglePassword.classList.replace("fa-eye-slash", "fa-eye");
+    }
+  });
+
+  toggleConfirmPassword.addEventListener("click", () => {
+    if (confirmPasswordInput.type === "password") {
+      confirmPasswordInput.type = "text";
+      toggleConfirmPassword.classList.replace("fa-eye", "fa-eye-slash");
+    } else {
+      confirmPasswordInput.type = "password";
+      toggleConfirmPassword.classList.replace("fa-eye-slash", "fa-eye");
+    }
+  });
+
+   const strengthBars = [
+    document.getElementById("strengthBar1"),
+    document.getElementById("strengthBar2"),
+    document.getElementById("strengthBar3"),
+    document.getElementById("strengthBar4"),
+  ];
+  const strengthText = document.getElementById("strengthText");
+
+  passwordInput.addEventListener("input", () => {
+    const val = passwordInput.value;
+    const strength = calculatePasswordStrength(val);
+    updateStrengthUI(strength);
+  });
+
+  function calculatePasswordStrength(password) {
+    let score = 0;
+    if (!password) return 0;
+    if (password.length >= 8) score++;
+    if (password.length >= 12) score++;
+    if (/[a-z]/.test(password) && /[0-9]/.test(password)) score++;
+    if (/[^A-Za-z0-9]/.test(password)) score++;
+    return score;
+  }
+
+  function updateStrengthUI(score) {
+    strengthBars.forEach((bar) => {
+      bar.className = "password-strength flex-1 rounded-full bg-white/30";
+    });
+
+    if (score === 0) {
+      strengthText.textContent = "Password strength";
+      strengthText.classList.remove("text-green-400", "text-yellow-400", "text-red-400");
+    } else if (score === 1) {
+      strengthBars[0].classList.add("strength-weak");
+      strengthText.textContent = "Weak";
+      strengthText.className = "text-red-400 text-sm";
+    } else if (score === 2) {
+      strengthBars[0].classList.add("strength-medium");
+      strengthBars[1].classList.add("strength-medium");
+      strengthText.textContent = "Medium";
+      strengthText.className = "text-yellow-400 text-sm";
+    } else if (score === 3) {
+      strengthBars[0].classList.add("strength-strong");
+      strengthBars[1].classList.add("strength-strong");
+      strengthBars[2].classList.add("strength-strong");
+      strengthText.textContent = "Strong";
+      strengthText.className = "text-green-400 text-sm";
+    } else if (score === 4) {
+      strengthBars.forEach((bar) => bar.classList.add("strength-very-strong"));
+      strengthText.textContent = "Very Strong";
+      strengthText.className = "text-green-600 text-sm";
+    }
+  }
+
+   function validateEmail(email) {
+    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return re.test(email);
+  }
+
+   form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+     nameError.classList.add("hidden");
+    emailError.classList.add("hidden");
+    passwordError.classList.add("hidden");
+    confirmPasswordError.classList.add("hidden");
+    termsError.classList.add("hidden");
+
+    let valid = true;
+
+    if (!nameInput.value.trim()) {
+      nameError.classList.remove("hidden");
+      valid = false;
+    }
+    if (!validateEmail(emailInput.value.trim())) {
+      emailError.classList.remove("hidden");
+      valid = false;
+    }
+    if (passwordInput.value.length < 8) {
+      passwordError.classList.remove("hidden");
+      valid = false;
+    }
+    if (passwordInput.value !== confirmPasswordInput.value) {
+      confirmPasswordError.classList.remove("hidden");
+      valid = false;
+    }
+    if (!termsCheckbox.checked) {
+      termsError.classList.remove("hidden");
+      valid = false;
+    }
+
+    if (!valid) return;
+
+    submitBtn.disabled = true;
+    submitBtn.innerHTML =
+      '<i class="fas fa-spinner fa-spin mr-2"></i>Creating Account...';
+
+    try {
+      console.log("Creating user with email:", emailInput.value.trim());
+
+      const userCredential = await createUserWithEmailAndPassword(
+        auth,
+        emailInput.value.trim(),
+        passwordInput.value
+      );
+
+      console.log("User created:", userCredential.user.uid);
+
+      await setDoc(doc(db, "users", userCredential.user.uid), {
+        fullName: nameInput.value.trim(),
+        email: emailInput.value.trim(),
+        createdAt: serverTimestamp(),
+      });
+
+      console.log("User data saved to Firestore");
+
+      if (
+        confirm("Account created successfully! Click OK to go to login page.")
+      ) {
+        window.location.replace("login.html");
+      }
+    } catch (error) {
+      console.error("Signup error:", error);
+      alert("Error: " + error.message);
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML =
+        '<i class="fas fa-user-plus mr-2"></i>Create Account';
+    }
+  });
+</script>
+
+</body>
+</html>

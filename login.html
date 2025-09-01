@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  />
+  <style>
+    body {
+      background-image: url("pexels-olly-3769999.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .login-card {
+      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .input-field:focus {
+      box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.2);
+    }
+    .password-toggle {
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+    .password-toggle:hover {
+      color: transparent;
+    }
+  </style>
+</head>
+<body>
+  <div class="flex flex-col items-center justify-center w-full min-h-screen p-4">
+    <div class="login-card w-full max-w-md p-8 rounded-2xl shadow-2xl">
+      <div class="text-center mb-8">
+        <h1 class="text-3xl font-bold text-white mb-2">Welcome Back</h1>
+        <p class="text-white/80">Sign in to your Recipe Generator account</p>
+      </div>
+
+      <form id="loginForm" class="space-y-6">
+        <div>
+          <label
+            for="email"
+            class="block text-sm font-medium text-white mb-2"
+            ><i class="fas fa-envelope mr-2"></i>Email Address</label
+          >
+          <div class="relative">
+            <input
+              type="email"
+              id="email"
+              name="email"
+              required
+              class="input-field w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:border-white/40 transition-colors"
+              placeholder="Enter your email"
+            />
+            <i
+              class="fas fa-envelope absolute right-3 top-1/2 transform -translate-y-1/2 text-white/50"
+            ></i>
+          </div>
+          <span
+            id="emailError"
+            class="text-red-200 text-sm hidden"
+            >Please enter a valid email address</span
+          >
+        </div>
+
+        <div>
+          <label
+            for="password"
+            class="block text-sm font-medium text-white mb-2"
+            ><i class="fas fa-lock mr-2"></i>Password</label
+          >
+          <div class="relative">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              required
+              class="input-field w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:border-white/40 transition-colors"
+              placeholder="Enter your password"
+            />
+            <span
+              class="password-toggle absolute right-3 top-1/2 transform -translate-y-1/2 text-white/50 cursor-pointer"
+            >
+              <i class="fas fa-eye" id="togglePassword"></i>
+            </span>
+          </div>
+          <span id="passwordError" class="text-red-200 text-sm hidden"
+            >Password is required</span
+          >
+        </div>
+
+        <div class="flex items-center justify-between">
+          <label class="flex items-center text-white/80 text-sm">
+            <input
+              type="checkbox"
+              class="rounded bg-white/20 border-white/30 text-blue-500 focus:ring-blue-500"
+            />
+            <span class="ml-2">Remember me</span>
+          </label>
+          <a
+            href="forgotpassword.html"
+            class="text-blue-200 hover:text-blue-100 text-sm transition-colors"
+            ></a
+          >
+        </div>
+
+        <button
+          type="submit"
+          class="w-full bg-[#0a6847] text-white py-3 px-4 rounded-lg font-semibold hover:bg-[#085c3f] focus:outline-none focus:ring-2 focus:ring-[#0a6847] focus:ring-offset-2 transition-all duration-200 transform hover:scale-105"
+        >
+          <i class="fas fa-sign-in-alt mr-2 text-white"></i>Sign In
+        </button>
+      </form>
+
+      
+
+      <div class="text-center mt-8">
+        <p class="text-white/80">
+          Don't have an account?
+          <a
+            href="signup.html"
+            class="text-blue-200 hover:text-blue-100 font-semibold transition-colors"
+            >Sign up</a
+          >
+        </p>
+      </div>
+    </div>
+
+    <div class="text-center mt-8 text-white/60 text-sm">
+      <p>© 2025 Recipe Generator. All rights reserved.</p>
+      <p class="mt-1">Privacy Policy • Terms of Service</p>
+    </div>
+  </div>
+
+   <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-analytics.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyD3eoMGXUYi2JJnobfQyq3nxxoEELIKJQQ",
+      authDomain: "airecipegenerator-bcdfb.firebaseapp.com",
+      projectId: "airecipegenerator-bcdfb",
+      storageBucket: "airecipegenerator-bcdfb.firebasestorage.app",
+      messagingSenderId: "784404076388",
+      appId: "1:784404076388:web:65c247382e619b08fecc71",
+      measurementId: "G-QD575Y318Y",
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
+    const auth = getAuth(app);
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const loginForm = document.getElementById("loginForm");
+      const togglePassword = document.getElementById("togglePassword");
+      const passwordInput = document.getElementById("password");
+      const emailInput = document.getElementById("email");
+      const emailError = document.getElementById("emailError");
+      const passwordError = document.getElementById("passwordError");
+
+      togglePassword.addEventListener("click", () => {
+        const type = passwordInput.getAttribute("type") === "password" ? "text" : "password";
+        passwordInput.setAttribute("type", type);
+        togglePassword.classList.toggle("fa-eye");
+        togglePassword.classList.toggle("fa-eye-slash");
+      });
+
+      loginForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        let isValid = true;
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(emailInput.value)) {
+          emailError.classList.remove("hidden");
+          emailInput.classList.add("border-red-400");
+          isValid = false;
+        } else {
+          emailError.classList.add("hidden");
+          emailInput.classList.remove("border-red-400");
+        }
+
+        if (!passwordInput.value.trim()) {
+          passwordError.classList.remove("hidden");
+          passwordInput.classList.add("border-red-400");
+          isValid = false;
+        } else {
+          passwordError.classList.add("hidden");
+          passwordInput.classList.remove("border-red-400");
+        }
+
+        if (isValid) {
+          const loginBtn = loginForm.querySelector('button[type="submit"]');
+          const originalText = loginBtn.innerHTML;
+
+          loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Signing in...';
+          loginBtn.disabled = true;
+
+          signInWithEmailAndPassword(auth, emailInput.value, passwordInput.value)
+            .then((userCredential) => {
+              // Signed in
+              window.location.href = "index.html";
+            })
+            .catch((error) => {
+              alert("Login failed: " + error.message);
+              loginBtn.innerHTML = originalText;
+              loginBtn.disabled = false;
+            });
+        }
+      });
+
+      emailInput.addEventListener("input", function () {
+        if (this.value) {
+          this.classList.remove("border-red-400");
+          emailError.classList.add("hidden");
+        }
+      });
+
+      passwordInput.addEventListener("input", function () {
+        if (this.value) {
+          this.classList.remove("border-red-400");
+          passwordError.classList.add("hidden");
+        }
+      });
+    });
+  </script>
+</body>
+</html>

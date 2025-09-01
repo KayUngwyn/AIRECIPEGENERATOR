@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title> Recipe Generator</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+   <nav class="navbar">
+    <div class="logo">
+       <span>AI Recipe Generator</span>
+    </div>
+    <ul class="nav-links">
+   <li>
+  <a href="login.html" class="icon-link">
+    <img src="User_profile_icon__Default_social_media_profile_photo_symbol_vector_design_and_illustration_-removebg-preview.png" alt="Log In" style="height:40px; width:auto;" />
+    <span class="tooltip-text">Log In</span>
+  </a>
+</li>
+<li>
+  <a href="signup.html" class="icon-link signup-btn">
+    <img src="Add_new_user_icon__Profile_avatar_with_plus_symbol_-removebg-preview.png" alt="Sign Up" style="height:40px; width:auto;" />
+    <span class="tooltip-text">Sign Up</span>
+  </a>
+</li>
+<a href="#" id="logout-btn" class="icon-link">
+  <img src="Vector_Logout_Icon__Logout_Icons__Exit__Interface_PNG_and_Vector_with_Transparent_Background_for_Free_Download-removebg-preview.png" alt="Logout" style="height:40px; width:auto;" />
+  <span class="tooltip-text">Logout</span>
+</a>
+
+    </ul>
+  </nav>
+
+  <header class="hero">
+  <div class="overlay"></div>
+  <div class="hero-content">
+    <h1>AI Recipe Generator</h1>
+    <p>Simply type a recipe idea or some ingredients you have on hand and our AI will instantly generate a new recipe!</p>
+    
+    <div class="search-bar">
+  <input id="ingredient-input" type="text" placeholder="Enter ingredients or recipe idea..." />
+  <button id="generate-btn">Generate</button>
+</div>
+
+
+     <div id="advanced-options-panel" class="advanced-options-panel hidden">
+      <h3>Recipe Creativity</h3>
+      <input type="range" min="1" max="3" value="2" id="creativity-range" />
+      <div class="creativity-labels">
+        <span>1: Conservative (traditional recipes)</span>
+        <span>2: Balanced (moderate creativity)</span>
+        <span>3: Creative (fusion & innovative combinations)</span>
+      </div>
+
+      <h3>Custom Ingredients</h3>
+      <label for="include-ingredients">Ingredients to Include</label>
+      <input type="text" id="include-ingredients" placeholder="chocolate, coconut..." />
+
+      <label for="exclude-ingredients">Ingredients to Exclude</label>
+      <input type="text" id="exclude-ingredients" placeholder="salt, peanuts..." />
+
+      <h3>Dietary options</h3>
+      <div class="dietary-options">
+        <button>Vegan</button>
+        <button>Vegetarian</button>
+        <button>Keto</button>
+        <button>Low-Carb</button>
+        <button>Dairy-Free</button>
+        <button>Gluten-Free</button>
+        <button>Sugar-Free</button>
+        <button>Nut-Free</button>
+        <button>Halal</button>
+        <button>Kosher</button>
+        <button>Egg-Free</button>
+        <button>Soy-Free</button>
+        <button>Shellfish-Free</button>
+        <button>Whole30</button>
+        <button>Raw</button>
+        <button>Plant-based</button>
+        <button>Paleo</button>
+        <button>Mediterranean</button>
+      </div>
+    </div>
+    <a href="#" class="advanced-options"></a>
+  </div>
+</header>
+
+  
+
+ <section class="recipes-section">
+  <h2>Recently Generated Recipes</h2>
+  <div class="card-container">
+     <div class="recipe-card">
+      <img src="cabbage-stir-fry-6-599x920.jpg" alt="Ramen Stir-Fry" />
+      <h3>Savory Pork and Cabbage Ramen Stir-Fry</h3>
+      <p>This Savory Pork and Cabbage Ramen Stir-Fry combines the rich flavors of ground pork with ...</p>
+      <button class="view-recipe-btn" onclick="window.location.href='SavoryPork.html'">View Recipe</button>
+      <div class="rating">⭐ 5.0</div>
+      <div class="tags">
+        <span>dinner</span><span>main-course</span><span>high-protein</span><span>easy</span>
+        <span>one-pan</span><span>quick</span><span>budget-friendly</span><span>pork</span><span>asian</span>
+      </div>
+    </div>
+
+     <div class="recipe-card">
+      <img src="OIP.webp" alt="Salmon Skillet" />
+      <h3>Salmon and Black Bean Marsala Skillet</h3>
+      <p>This delightful dish combines the rich flavors of canned red salmon with the savory depth ...</p>
+      <button class="view-recipe-btn" onclick="window.location.href='salmon.html'">View Recipe</button>
+      <div class="rating">⭐ 5.0</div>
+      <div class="tags">
+        <span>dinner</span><span>main-course</span><span>high-protein</span><span>easy</span>
+        <span>one-pan</span><span>budget-friendly</span><span>fiber-rich</span><span>pescatarian</span>
+      </div>
+    </div>
+
+     <div class="recipe-card">
+      <img src="OIP (1).webp" alt="Tomato Pesto Pasta" />
+      <h3>Creamy Tomato Pesto Pasta with Canned Salmon and Black Beans</h3>
+      <p>This dish combines traditional Italian pasta with a creative twist featuring canned salmon, tomato pesto, ...</p>
+      <button class="view-recipe-btn" onclick="window.location.href='creamy.html'">View Recipe</button>
+      <div class="rating">⭐ 5.0</div>
+      <div class="tags">
+        <span>dinner</span><span>main-course</span><span>high-protein</span><span>easy</span>
+        <span>quick</span><span>vegetarian</span><span>fiber-rich</span><span>pasta</span>
+      </div>
+    </div>
+
+     <div class="recipe-card">
+      <img src="Salmon-Pesto-Pasta-10-1024x1536.jpeg" alt="Cheddar Tomato Pasta" />
+      <h3>Cheddar Tomato Pesto Pasta with Canned Salmon</h3>
+      <p>This delightful dish combines the richness of cheddar cheese with the vibrant flavors of tomato ...</p>
+      <button class="view-recipe-btn" onclick="window.location.href='cheddar.html'">View Recipe</button>
+      <div class="rating">⭐ 5.0</div>
+      <div class="tags">
+        <span>dinner</span><span>meal-prep</span><span>make-ahead</span><span>cheese</span><span>moderate</span>
+        <span>quick</span><span>budget-friendly</span><span>fiber-rich</span><span>one-pot</span><span>pasta</span><span>italian</span><span>pescatarian</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+ <section class="info-section">
+  <h2>How Does the Recipe Generator Work?</h2>
+  <div class="grid grid-3">
+    <div class="info-card">
+      <h3>1. Enter a prompt</h3>
+      <p>Type what kind of recipe you'd like to create.</p>
+    </div>
+    <div class="info-card">
+      <h3>2. AI Creates Recipe</h3>
+      <p>Our AI instantly crafts a unique recipe just for you.</p>
+    </div>
+    <div class="info-card">
+      <h3>3. Start Cooking</h3>
+      <p>Follow the detailed instructions and enjoy your meal.</p>
+    </div>
+  </div>
+</section>
+
+ <section class="info-section">
+  <h2>Advanced Features for Every Cook</h2>
+  <div class="grid grid-2">
+    <div class="info-card">
+      <h3>Smart Recipe Creation</h3>
+      <p>Generate complete recipes in seconds with precise measurements, cooking times, and detailed instructions.</p>
+    </div>
+    <div class="info-card">
+      <h3>Customization Options</h3>
+      <p>Adjust creativity levels, serving sizes, and cooking methods to match your preferences perfectly.</p>
+    </div>
+    <div class="info-card">
+      <h3>Dietary Preferences</h3>
+      <p>Support for 15+ dietary needs including vegan, gluten-free, keto, paleo, and more.</p>
+    </div>
+    <div class="info-card">
+      <h3>Nutritional Analysis</h3>
+      <p>Get detailed nutritional information including calories and macros.</p>
+    </div>
+  </div>
+</section>
+
+ <section class="info-section">
+  <h2>Perfect For Every Kitchen</h2>
+  <div class="grid grid-2">
+    <div class="info-card">
+      <h3>Home Cooking</h3>
+      <p>Transform everyday ingredients into exciting meals. Perfect for busy families and meal planning.</p>
+    </div>
+    <div class="info-card">
+      <h3>Special Diets</h3>
+      <p>Generate recipes that match your dietary needs without compromising on taste.</p>
+    </div>
+    <div class="info-card">
+      <h3>Budget Cooking</h3>
+      <p>Reduce food waste and save money by using ingredients you already have.</p>
+    </div>
+    <div class="info-card">
+      <h3>Global Cuisines</h3>
+      <p>Explore recipes from different cultures and expand your culinary horizons.</p>
+    </div>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-left">
+      <h3>AI Recipe Generator</h3>
+      <p>&copy; 2025 All rights reserved.</p>
+    </div>
+    <div class="footer-links">
+       <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy</a>
+    </div>
+  </div>
+</footer>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js";
+  import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyD3eoMGXUYi2JJnobfQyq3nxxoEELIKJQQ",
+    authDomain: "airecipegenerator-bcdfb.firebaseapp.com",
+    projectId: "airecipegenerator-bcdfb",
+    storageBucket: "airecipegenerator-bcdfb.firebasestorage.app",
+    messagingSenderId: "784404076388",
+    appId: "1:784404076388:web:65c247382e619b08fecc71",
+    measurementId: "G-QD575Y318Y"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  let userLoggedIn = false;
+  let skipRedirect = false;  
+  const loginLink = document.querySelector('a[href="login.html"]');
+  const signupLink = document.querySelector('a[href="signup.html"]');
+  const logoutBtn = document.getElementById('logout-btn');
+
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      userLoggedIn = true;
+      console.log("User is signed in:", user.email);
+
+       logoutBtn.style.display = 'inline-block';
+      loginLink.style.display = 'none';
+      signupLink.style.display = 'none';
+
+    } else {
+      userLoggedIn = false;
+      console.log("User is signed out");
+
+       logoutBtn.style.display = 'none';
+      loginLink.style.display = 'inline-block';
+      signupLink.style.display = 'inline-block';
+
+       if (!skipRedirect) {
+        alert("Please login to generate recipes.");
+        window.location.href = "login.html";
+      }
+      skipRedirect = false; 
+    }
+  });
+
+   logoutBtn.addEventListener('click', async (e) => {
+    e.preventDefault();
+
+    const confirmed = confirm('You are being logged out. Click OK to continue.');
+    if (!confirmed) return;
+
+    skipRedirect = true;  
+    try {
+      await signOut(auth);
+      alert('You have been logged out.');
+     } catch (error) {
+      console.error("Error signing out:", error);
+      alert('Error logging out. Please try again.');
+    }
+  });
+
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelector('.advanced-options').addEventListener('click', function (e) {
+      e.preventDefault();
+      document.getElementById('advanced-options-panel').classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.dietary-options button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.classList.toggle('active');
+      });
+    });
+
+    const modal = document.getElementById('recipe-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalImage = document.getElementById('modal-image');
+    const modalInstructions = document.getElementById('modal-instructions');
+    const modalClose = document.getElementById('modal-close');
+
+    modalClose.addEventListener('click', () => {
+      modal.classList.add('hidden');
+    });
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.add('hidden');
+    });
+
+    const generateBtn = document.getElementById('generate-btn');
+    generateBtn.addEventListener('click', async (e) => {
+      e.preventDefault();
+
+      if (!userLoggedIn) {
+        alert('Please log in or sign up before generating a recipe.');
+        return;
+      }
+
+      const ingredients = document.getElementById('ingredient-input').value.trim();
+      if (!ingredients) {
+        alert('Please enter some ingredients.');
+        return;
+      }
+
+      generateBtn.disabled = true;
+      generateBtn.textContent = 'Generating...';
+
+      try {
+        const firstIngredient = ingredients.split(',')[0].trim();
+        console.log('Searching recipes for ingredient:', firstIngredient);
+
+        const apiUrl = `https://www.themealdb.com/api/json/v1/1/filter.php?i=${encodeURIComponent(firstIngredient)}`;
+        const response = await fetch(apiUrl);
+        if (!response.ok) {
+          throw new Error('Network response was not ok');
+        }
+        const data = await response.json();
+
+        const recipes = (data.meals || []).map(meal => ({
+          idMeal: meal.idMeal,
+          title: meal.strMeal,
+          description: `Delicious meal featuring ${firstIngredient}`,
+          image: meal.strMealThumb,
+          rating: 'N/A',
+          tags: []
+        }));
+
+        const container = document.querySelector('.card-container');
+        container.innerHTML = '';
+
+        if (recipes.length > 0) {
+          recipes.forEach(recipe => {
+            const card = document.createElement('div');
+            card.classList.add('recipe-card');
+            card.innerHTML = `
+              <img src="${recipe.image || 'default-image.jpg'}" alt="${recipe.title}" />
+              <h3>${recipe.title}</h3>
+              <p>${recipe.description}</p>
+              <button class="view-recipe-btn">View Recipe</button>
+              <div class="rating">⭐ ${recipe.rating}</div>
+              <div class="tags">${recipe.tags.map(tag => `<span>${tag}</span>`).join('')}</div>
+            `;
+            container.appendChild(card);
+
+            const viewBtn = card.querySelector('.view-recipe-btn');
+            viewBtn.addEventListener('click', async () => {
+              try {
+                const detailResponse = await fetch(`https://www.themealdb.com/api/json/v1/1/lookup.php?i=${recipe.idMeal}`);
+                if (!detailResponse.ok) throw new Error('Failed to fetch recipe details');
+                const detailData = await detailResponse.json();
+                const meal = detailData.meals[0];
+
+                modalTitle.textContent = meal.strMeal;
+                modalImage.src = meal.strMealThumb;
+                modalImage.alt = meal.strMeal;
+                modalInstructions.innerHTML = meal.strInstructions ? meal.strInstructions.replace(/\n/g, '<br>') : 'No instructions available.';
+                modal.classList.remove('hidden');
+              } catch (error) {
+                alert('Failed to load recipe instructions.');
+                console.error(error);
+              }
+            });
+          });
+        } else {
+          container.innerHTML = '<p>No recipes found for your ingredients.</p>';
+        }
+      } catch (error) {
+        alert('Error fetching recipes, please try again.');
+        console.error(error);
+      } finally {
+        generateBtn.disabled = false;
+        generateBtn.textContent = 'Generate';
+      }
+    });
+  });
+</script>
+
+
+ <div id="recipe-modal" class="modal hidden" style="
+  position: fixed; top:0; left:0; width:100%; height:100%;
+  background: rgba(0,0,0,0.5); display:flex; align-items:center; justify-content:center; z-index:9999;
+">
+  <div class="modal-content" style="
+    background: white; padding: 20px; max-width: 600px; max-height: 80vh; overflow-y: auto;
+    border-radius: 8px; position: relative;
+  ">
+    <span id="modal-close" style="
+      position: absolute; top: 10px; right: 15px; font-size: 24px; cursor: pointer;
+    ">&times;</span>
+    <h2 id="modal-title"></h2>
+    <img id="modal-image" src="" alt="" style="max-width: 100%; border-radius: 5px; margin-bottom: 15px;" />
+    <p id="modal-instructions"></p>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Salmon and Black Bean Marsala Skillet</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+
+    body {
+      font-family: 'Inter', sans-serif;
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 20px;
+      background: #fafafa;
+      color: #333;
+      opacity: 0;
+      animation: fadeInBody 1s ease forwards;
+    }
+
+    @keyframes fadeInBody {
+      to {
+        opacity: 1;
+      }
+    }
+
+    h1 {
+      text-align: center;
+      color: #4a4a4a;
+      opacity: 0;
+      transform: translateY(-20px);
+      animation: fadeSlideDown 0.8s ease forwards;
+      animation-delay: 0.3s;
+    }
+
+    @keyframes fadeSlideDown {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      border-radius: 8px;
+      margin: 20px auto;
+      opacity: 0;
+      transform: scale(0.95);
+      animation: imgFadeIn 0.8s ease forwards;
+      animation-delay: 0.7s;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+      transition: transform 0.3s ease;
+    }
+
+    img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.25);
+    }
+
+    @keyframes imgFadeIn {
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    section {
+      margin-bottom: 30px;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeSlideUp 0.8s ease forwards;
+    }
+
+    section:nth-of-type(1) {
+      animation-delay: 1s;
+    }
+    section:nth-of-type(2) {
+      animation-delay: 1.3s;
+    }
+    section:nth-of-type(3) {
+      animation-delay: 1.6s;
+    }
+
+    @keyframes fadeSlideUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h2 {
+      border-bottom: 2px solid #ddd;
+      padding-bottom: 8px;
+      color: #555;
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+
+    ul {
+      list-style-type: disc;
+      padding-left: 20px;
+      line-height: 1.5;
+    }
+
+    ol {
+      padding-left: 20px;
+      line-height: 1.6;
+    }
+
+    p {
+      line-height: 1.6;
+    }
+
+    a.back-link {
+      display: inline-block;
+      margin-top: 30px;
+      text-decoration: none;
+      color:#2e7d68;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeSlideUp 0.8s ease forwards;
+      animation-delay: 1.9s;
+      transition: color 0.3s ease;
+    }
+
+    a.back-link:hover {
+      text-decoration: underline;
+      color: #2e7d68;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Salmon and Black Bean Marsala Skillet</h1>
+
+  <img src="OIP.webp" alt="Salmon and Black Bean Marsala Skillet" />
+
+  <section>
+    <h2>Ingredients</h2>
+    <ul>
+      <li>2 salmon fillets (about 6 oz each)</li>
+      <li>1 cup cooked black beans (or canned, drained and rinsed)</li>
+      <li>1/2 cup Marsala wine</li>
+      <li>1 small onion, finely chopped</li>
+      <li>2 cloves garlic, minced</li>
+      <li>1 tbsp olive oil</li>
+      <li>1/2 tsp smoked paprika</li>
+      <li>Salt and pepper, to taste</li>
+      <li>Fresh parsley, chopped (for garnish)</li>
+      <li>Juice of half a lemon</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Instructions</h2>
+    <ol>
+      <li>Season the salmon fillets with salt, pepper, and smoked paprika on both sides.</li>
+      <li>Heat olive oil in a large skillet over medium heat.</li>
+      <li>Add salmon fillets skin-side down (if applicable) and cook for 4-5 minutes until crispy.</li>
+      <li>Flip salmon and cook for another 3-4 minutes until cooked through. Remove salmon and set aside.</li>
+      <li>In the same skillet, add chopped onions and sauté until translucent (about 3 minutes).</li>
+      <li>Add minced garlic and cook for 30 seconds until fragrant.</li>
+      <li>Pour in the Marsala wine and simmer for 2-3 minutes to reduce slightly.</li>
+      <li>Add black beans and stir to combine, heating through for 2 minutes.</li>
+      <li>Return the salmon fillets to the skillet, spoon some sauce over them, and cook for another minute to blend flavors.</li>
+      <li>Remove from heat, squeeze lemon juice on top, garnish with fresh parsley, and serve hot.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Notes</h2>
+    <p>This dish pairs wonderfully with steamed rice, sautéed greens, or crusty bread to soak up the flavorful sauce.</p>
+  </section>
+
+  <a href="index.html" class="back-link">&larr; Back to Home</a>
+
+</body>
+</html>
